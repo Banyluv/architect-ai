@@ -1,0 +1,75 @@
+:root {
+  /* --- Color tokens: architect's drafting table --- */
+  --paper: #EDEAE2;        /* base background — concrete/tracing paper */
+  --paper-raised: #F6F4EE; /* cards, panels */
+  --ink: #1C2430;          /* primary text — drafting ink */
+  --ink-soft: #57606F;     /* secondary text */
+  --blueprint: #2B4570;    /* structural blue — nav, primary actions */
+  --blueprint-dim: #3E5C8A;
+  --redline: #C1440E;      /* architect's red pen — AI annotations, alerts */
+  --chalk: #5B8C85;        /* tracing-paper teal — secondary accent */
+  --grid-line: rgba(28, 36, 48, 0.08);
+  --border: rgba(28, 36, 48, 0.14);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--redline);
+  color: white;
+}
+
+/* visible keyboard focus, per design-quality floor */
+:focus-visible {
+  outline: 2px solid var(--redline);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
